@@ -1,0 +1,807 @@
+.hero {
+  position: relative;
+  min-height: 115svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.85 0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+}
+
+/* Structured noise pattern */
+.bgPattern {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.75 0.25' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23s)' opacity='0.07'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  pointer-events: none;
+}
+
+/* Layout container */
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  min-height: 115svh;
+  margin: 0 auto;
+  padding: 120px 32px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Center content */
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+  z-index: 3;
+  position: relative;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: -8px;
+}
+
+.brandName {
+  font-family: var(--font-sniglet);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  letter-spacing: -0.02em;
+}
+
+.brandTagline {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* App icon */
+.appIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+  padding: 12px;
+  animation: floatUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  animation-delay: 0.1s;
+}
+
+.appDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+/* Headlines */
+.headline {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+  animation: floatUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  animation-delay: 0.2s;
+}
+
+.headlineMuted {
+  color: #b0b3b8;
+}
+
+.subheadline {
+  font-size: 1.05rem;
+  color: var(--color-text-secondary);
+  max-width: 380px;
+  font-weight: 400;
+  animation: floatUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  animation-delay: 0.3s;
+}
+
+/* Hanging sign — Entrance animation */
+.hangingSignWrap {
+  perspective: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 4px;
+  animation: hangDropSwing 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.15s;
+}
+
+/* Inner wrapper for infinite swing animation */
+.hangingSignInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 4px;
+  animation: hangSwing 3.5s ease-in-out infinite alternate 0.5s;
+}
+
+/* The SVG that draws pin + ropes */
+.hangingRopeSvg {
+  display: block;
+  overflow: visible;
+}
+
+.hangingBoard {
+  position: relative;
+  width: 148px;
+  /* matches rope endpoints at x=6 and x=154 */
+  background: #fef3c7;
+  border: 1.5px solid #d4a017;
+  border-radius: 6px;
+  padding: 12px 0;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #78350f;
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.32),
+    0 4px 8px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.hangingBoard::before,
+.hangingBoard::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  /* 14px inside the plaque */
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #92400e;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.40);
+}
+
+.hangingBoard::before {
+  left: 8px;
+}
+
+.hangingBoard::after {
+  right: 8px;
+}
+
+@keyframes hangSwing {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes hangDropSwing {
+  0% {
+    opacity: 0;
+    transform: rotateX(-90deg) translateY(-20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: rotateX(0deg) translateY(0);
+  }
+}
+
+/* Analog clock floating card */
+.clockWrap {
+  position: absolute;
+  top: 140px;
+  right: 300px;
+  z-index: 4;
+  animation: floatUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  animation-delay: 0.9s;
+}
+
+.clockCard {
+  width: 72px;
+  height: 72px;
+  border-radius: 50% !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  padding: 0;
+}
+
+/* CTA */
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-accent);
+  color: white;
+  font-size: 0.98rem;
+  font-weight: 600;
+  padding: 14px 32px;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.30), 0 6px 24px rgba(59, 130, 246, 0.22);
+  transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  animation: floatUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  animation-delay: 0.4s;
+}
+
+.ctaButton:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.40), 0 8px 32px rgba(59, 130, 246, 0.28);
+}
+
+.ctaButton:active {
+  transform: translateY(0);
+}
+
+/* ── Floating card base ── */
+.floatingCard {
+  position: absolute;
+  background: white;
+  border-radius: var(--radius-md);
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.32),
+    0 4px 8px rgba(0, 0, 0, 0.18);
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+
+/* ── stickyWrap raised to top layer ── */
+.stickyWrap {
+  position: absolute;
+  top: 100px;
+  left: 120px;
+  z-index: 1;
+  animation: slideInLeft 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  animation-delay: 0.5s;
+}
+
+.tickWrap {
+  position: absolute;
+  top: 242px;
+  left: 102px;
+  z-index: 15;
+  animation: slideInLeft 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  animation-delay: 0.5s;
+  pointer-events: none;
+}
+
+.stickyNote {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  background: #f5f07a;
+  padding: 18px 16px;
+  border-radius: 4px;
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.32),
+    0 4px 8px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+
+.noteLines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.noteLines p {
+  font-family: 'Segoe Script', 'Comic Sans MS', cursive;
+  font-size: 0.78rem;
+  color: #3a3000;
+  line-height: 1.6;
+}
+
+.pinIcon {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.6rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  line-height: 1;
+}
+
+.checkboxCard {
+  width: 40px;
+  height: 40px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Reminder card */
+.reminderWrap {
+  position: absolute;
+  top: 90px;
+  right: 260px;
+  z-index: 2;
+  animation: slideInRight 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  animation-delay: 0.6s;
+}
+
+.reminderCard {
+  width: 240px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+}
+
+.reminderHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.clockIcon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.reminderTitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  flex: 1;
+}
+
+.reminderBadge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--color-accent-light);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.reminderItem {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.reminderDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.reminderName {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 2px;
+}
+
+.reminderSub {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+
+.reminderTime {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* Today's tasks card */
+.tasksWrap {
+  position: absolute;
+  bottom: 80px;
+  left: 60px;
+  z-index: 10;
+  animation: slideInLeft 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  animation-delay: 0.7s;
+}
+
+/* Ghost decorative folders */
+.ghostFolderLeft {
+  position: absolute;
+  top: 160px;
+  left: 5px;
+  z-index: 3;
+  opacity: 0.6;
+  animation: ghostFadeLeft 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: 0.3s;
+}
+
+.ghostFolderRight {
+  position: absolute;
+  top: 180px;
+  right: -180px;
+  z-index: 3;
+  opacity: 0.5;
+  animation: ghostFadeRightAnti 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: 0.4s;
+}
+
+/* Inner wrapper — keeps the absolute-positioned floatingCard behaviour */
+.tasksWrapInner {
+  position: absolute;
+}
+
+.tasksCard {
+  width: 260px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+}
+
+/* Padding inside the FolderCard body */
+.tasksContent {
+  padding: 16px;
+}
+
+/* Individual white task card inside the gradient folder */
+.tasksInner {
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 7px 8px;
+  margin-bottom: 5px;
+  box-sizing: border-box;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.tasksInner:last-child {
+  margin-bottom: 0;
+}
+
+
+.tasksTitle {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* Per-task white card — consistent height & padding */
+.tasksInner {
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 6px 8px 5px;
+  margin-bottom: 5px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+}
+
+.tasksInner:last-child {
+  margin-bottom: 0;
+}
+
+/* Top row: badge · info · avatars · % */
+.taskRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+/* Colored rounded-square badge */
+.taskBadge {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.5rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: 0;
+}
+
+/* Task name + status stacked */
+.taskInfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 1px;
+  min-width: 0;
+}
+
+.taskLabel {
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.taskDate {
+  font-size: 0.5rem;
+  color: #9ca3af;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* Overlapping avatar circles */
+.taskAvatars {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  margin-left: -4px;
+}
+
+.avatar:first-child {
+  margin-left: 0;
+}
+
+/* Percentage */
+.progressPct {
+  font-size: 0.52rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  width: 20px;
+  text-align: right;
+  color: #374151;
+}
+
+/* Progress bar — full width */
+.progressBar {
+  height: 3px;
+  background: rgba(0, 0, 0, 0.07);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+
+.progressLabel {
+  font-size: 0.68rem;
+  font-weight: 600;
+  width: 28px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Integrations card */
+.integrationsWrap {
+  position: absolute;
+  bottom: 240px;
+  right: 250px;
+  z-index: 2;
+  animation: slideInRightTilted 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  animation-delay: 0.8s;
+}
+
+.integrationsCard {
+  width: 220px;
+  padding: 18px 20px 24px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.integrationsLabel {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* Fan container — breathing space, centered */
+.integrationIcons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 4px;
+  width: 100%;
+}
+
+.integrationIcon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: white;
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.32),
+    0 4px 8px rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Left tilt · straight · right tilt */
+.integrationIcon:nth-child(1) {
+  transform: rotate(-10deg);
+  z-index: 1;
+}
+
+.integrationIcon:nth-child(2) {
+  transform: rotate(0deg);
+  z-index: 2;
+}
+
+.integrationIcon:nth-child(3) {
+  transform: rotate(10deg);
+  z-index: 3;
+}
+
+/* Animations */
+@keyframes floatUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRightTilted {
+  from {
+    opacity: 0;
+    transform: translateX(40px) rotate(8deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(8deg);
+  }
+}
+
+@keyframes ghostFadeLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px) rotate(18deg);
+  }
+
+  to {
+    opacity: 0.5;
+    transform: translateX(0) rotate(18deg);
+  }
+}
+
+@keyframes ghostFadeRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px) rotate(18deg);
+  }
+
+  to {
+    opacity: 0.5;
+    transform: translateX(0) rotate(18deg);
+  }
+}
+
+@keyframes ghostFadeRightAnti {
+  from {
+    opacity: 0;
+    transform: translateX(40px) rotate(-18deg);
+  }
+
+  to {
+    opacity: 0.5;
+    transform: translateX(0) rotate(-18deg);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .stickyWrap {
+    left: 20px;
+  }
+
+  .reminderWrap {
+    right: 20px;
+  }
+
+  .tasksWrap {
+    left: 10px;
+  }
+
+  .integrationsWrap {
+    right: 10px;
+  }
+}
+
+@media (max-width: 860px) {
+
+  .stickyWrap,
+  .reminderWrap,
+  .tasksWrap,
+  .integrationsWrap {
+    display: none;
+  }
+
+  .container {
+    padding: 100px 24px 60px;
+  }
+}

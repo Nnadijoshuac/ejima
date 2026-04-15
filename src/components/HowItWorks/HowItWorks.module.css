@@ -1,0 +1,133 @@
+.section {
+  padding: 100px 32px;
+  background: var(--color-bg, #fff);
+}
+
+.container {
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: #000000;
+  padding: 6px 16px;
+  border-radius: 999px;
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #000;
+  line-height: 1.15;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: #52525b;
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+.subtitle em {
+  font-style: italic;
+  color: #000;
+}
+
+/* Steps */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.step {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.stepLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 48px;
+}
+
+.stepNumber {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.connector {
+  width: 2px;
+  flex: 1;
+  min-height: 32px;
+  background: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.1) 100%);
+  margin: 4px 0;
+}
+
+.stepContent {
+  padding-bottom: 40px;
+  flex: 1;
+}
+
+.steps .step:last-child .stepContent {
+  padding-bottom: 0;
+}
+
+.stepTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 8px;
+  margin-top: 10px;
+}
+
+.stepDesc {
+  font-size: 0.95rem;
+  color: #52525b;
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+
+.stepFeeling {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #3b82f6;
+  background: #eff6ff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 600px) {
+  .section { padding: 70px 20px; }
+  .step { gap: 16px; }
+}
